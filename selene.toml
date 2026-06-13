@@ -1,0 +1,10 @@
+std = "roblox"
+
+[rules]
+empty_if = "deny"
+global_usage = "deny"
+incorrect_standard_library_use = "deny"
+shadowing = "warn"
+suspicious_reverse_usage = "deny"
+unscoped_variables = "warn"
+unused_variable = "deny"

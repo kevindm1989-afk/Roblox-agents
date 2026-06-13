@@ -1,0 +1,33 @@
+[package]
+name = "you/roblox-agent-os"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+description = "Roblox Agent OS project template"
+
+# Pinned dependencies. Verify current versions on https://wally.run before
+# committing — the versions below are sensible starting points, not guarantees.
+# Run `wally install` to populate Packages/ (git-ignored) and produce wally.lock
+# (committed; enforced by scripts/schema-check.sh).
+[dependencies]
+# Async / promises
+Promise = "evaera/promise@4.0.0"
+
+# Connection & lifecycle cleanup (constraints §4 — no leaked connections)
+Trove = "sleitnick/trove@1.4.0"
+
+# Persistence — ProfileStore is the maintained successor to ProfileService
+# (constraints §3, ADR-0005). Confirm the latest version on wally.run.
+ProfileStore = "loleris/profilestore@1.0.0"
+
+# Signal library for decoupled in-process events (constraints §9)
+Signal = "sleitnick/signal@2.0.1"
+
+# Framework: leave commented until the human approves adoption (constraints §15).
+# Knit = "sleitnick/knit@1.7.0"
+
+[server-dependencies]
+
+[dev-dependencies]
+# Test runner (constraints §6). Swap for jsdotlua/jest if Jest-Lua is chosen.
+TestEZ = "roblox/testez@0.4.1"

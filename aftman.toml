@@ -1,0 +1,13 @@
+# Toolchain pins. Install Aftman (https://github.com/LPGhatguy/aftman) or Rokit,
+# then run `aftman install` to get every tool below at the pinned version.
+# CI installs these too — keep versions in sync with .github/workflows/.
+#
+# Verify current versions before relying on these for a launch; tool releases
+# move faster than this template.
+[tools]
+rojo = "rojo-rbx/rojo@7.4.4"
+wally = "UpliftGames/wally@0.3.2"
+stylua = "JohnnyMorganz/StyLua@2.0.2"
+selene = "Kampfkarren/selene@0.27.1"
+lune = "lune-org/lune@0.8.9"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.32.3"

@@ -1,0 +1,39 @@
+name: verify
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain (Rojo, Wally, StyLua, Selene, Lune, luau-lsp)
+        uses: ok-nick/setup-aftman@v0.4.2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache Wally packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            Packages
+            ServerPackages
+            DevPackages
+            ~/.cache/wally
+          key: wally-${{ runner.os }}-${{ hashFiles('wally.lock', 'wally.toml') }}
+          restore-keys: |
+            wally-${{ runner.os }}-
+
+      - name: Install Wally packages
+        run: wally install || echo "wally install skipped (no/locked deps yet)"
+
+      - name: Generate sourcemap for analysis
+        run: rojo sourcemap default.project.json -o sourcemap.json || true
+
+      - name: Run gate stack
+        run: bash scripts/verify.sh

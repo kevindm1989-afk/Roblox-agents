@@ -1,0 +1,34 @@
+# Wally package output (declared in wally.toml, locked in wally.lock)
+Packages/
+ServerPackages/
+DevPackages/
+
+# Roblox place files — canonical source lives in src/ via Rojo, not in .rbxl
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Secrets — NEVER commit (constraints §7)
+.ROBLOSECURITY
+*.cookie
+api-key*
+*.apikey
+open-cloud*.json
+.env
+
+# Lune / tooling cache
+.lune/
+.luau-analyze/
+sourcemap.json
+
+# Node (if any JS tooling is used)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/settings.json

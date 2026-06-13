@@ -1,0 +1,24 @@
+name: selene
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  selene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        uses: ok-nick/setup-aftman@v0.4.2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Selene lint
+        run: selene src/
+
+      - name: StyLua check
+        run: stylua --check src/
